@@ -19,7 +19,7 @@ export function AdminHideToggleButton({ productId, hidden }: AdminHideToggleButt
       const res = await fetch("/api/admin/products/toggle", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, hide: !localHidden }),
+        body: JSON.stringify({ productId, tag: "hide-on-site", on: !localHidden }),
       });
       if (!res.ok) throw new Error("request failed");
       setLocalHidden((v) => !v);
