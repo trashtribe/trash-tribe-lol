@@ -25,7 +25,7 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
  * Master switch. true = coming soon is active; false = the site is fully open.
  * To open or close the site: change this one line and push.
  */
-const COMING_SOON_ENABLED = false;
+const COMING_SOON_ENABLED = true;
 
 export function proxy(request: NextRequest) {
   if (!COMING_SOON_ENABLED) {
