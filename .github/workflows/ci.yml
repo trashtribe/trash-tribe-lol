@@ -17,6 +17,10 @@ jobs:
       # these two. Add them under Settings → Secrets and variables → Actions.
       PRINTIFY_API_KEY: ${{ secrets.PRINTIFY_API_KEY }}
       PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+      # Throwaway bypass for the coming soon gate, only for the local test
+      # server, so the E2E tests can reach the store pages. Not a secret:
+      # production has no PREVIEW_ACCESS_KEY, so this value opens nothing there.
+      PREVIEW_ACCESS_KEY: ci-e2e-preview
     steps:
       - uses: actions/checkout@v7
 
